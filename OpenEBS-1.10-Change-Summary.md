@@ -1,10 +1,17 @@
 ## Change Summary
 
-OpenEBS v1.9 includes several enhancements and bug fixes to the underlying cStor, Jiva and Local PV data engines. The improvements to the cStor backup and restore can help with a significant reduction in storage capacity consumption and also in enabling faster CI/CD pipelines. Some long-requested features like support for bulk volume upgrades and ARM containers for all OpenEBS containers are also included in this release. 
+The theme for OpenEBS v1.10 has been about polishing the new OpenEBS Storage engines Mayastor and ZFS Local PV and preparing them for Beta in upcoming releases. This release also includes several supportability enhancements and fixes for the existing engines. 
 
 For a detailed change summary, please refer to [Release 1.10 Change Summary](https://github.com/openebs/openebs/wiki/Change-Summary-v1.10). 
 
-Special thanks to our first-time contributor @stevefan1999-personal in this release and also many thanks to  @jemershaw, @lfillmore, @pkavajin, @SVronskiy, @zzzuzik, @davidkarlsen for reporting issues and testing the fixes. 
+Special call out to our GitHub contributors for:
+- First-time contributions: @AntonioCarlini, @blaisedias, @chriswldenyer, @cjones1024, @filippobosi, @gahag, @GlennBullingham, @jamie-0, @jonathan-teh, @paulyoong, @tiagolobocastro, @tjoshum, @yannis218
+- Finding new issues and test the fixes:  @chornlgscout, @cortopy, @freym, @Icedroid, @ppodolsky, @spencergilbert, @surajssd @erbiao3k, @sgielen, @vishal-biyani, @willzhang, @xUnholy
+
+As OpenEBS is preparing for CNCF incubation, there were been several updates across repositories related to Contributing and Governance guides. You can help OpenEBS in its journey towards incubation, by sharing your OpenEBS story and join the league of [OpenEBS Adopters](https://github.com/openebs/openebs/issues/2719).
+
+
+
 
 Here are some of the key highlights in this release:
 
@@ -18,14 +25,29 @@ Here are some of the key highlights in this release:
 
 ### Key Bug Fixes:
 
-- Fixes an issue where scheduled remote backups result in consuming extra capacity on the local storage pools. Support for re-claiming the capacity on the cStor Pools, by deleting the snapshots that have been successfully backed up to a remote location. (#2957) (@mynktl)
-- Fixes an issue where some of the OpenEBS containers were using an older unsupported alpine image for base docker image. (#2991) (@mynktl, @prateekpandey14, @shubham14bajpai)
-- Fixes an issue where the Backup of cStor volumes with 50G or higher capacity to MinIO or AWS can fail. (#2973) (@mynktl)
-- Fixes an issue where Jiva replica can fail to initialize due to partially written metadata file, caused by node/pod restart. (#2950) (@payes, @utkarshmani1997)
-- Fixes an issue where labels added to BlockDevices were not retained for NDM pod is restarted. (openebs/node-disk-manager#394) (@shovanmaity)
-- Fixes an issue where Jiva cleanup jobs were not scheduled due to nodes being tainted. (#2912) (@pkavajin, @haijeploeg, @shubham14bajpai)
-- Fixes a panic in Local PV provisioner, while processing a PV delete request with a hostname that is no longer present in the cluster. (#2993) (@lfillmore, @kmova)
-- Fixes an issue where volumeBindingMode: WaitForFirstConsumer will make provisioning fail for cStor. (#2862)(@davidkarlsen, @mittachaitu)
+@Icedroid
+https://github.com/openebs/openebs/issues/3020
+After install openebs to k8s cluster, the bd of size 0 being more and more
+
+@ppodolsky
+https://github.com/openebs/openebs/issues/2915
+waitForFirstConsumer PVCs fail to bind when Pod spec.nodeName is specified
+
+@freym
+https://github.com/openebs/zfs-localpv/issues/47
+Volume should not be provisioned on the nodes like master node which are marked as noScheduled
+
+@cortopy
+Panic when deleting snapshot that failed #78
+https://github.com/openebs/velero-plugin/issues/78
+
+@chornlgscout
+driver registration doesn't work on microk8s snap
+https://github.com/openebs/zfs-localpv/issues/113
+
+@spencergilbert
+Pod creation problems due to slow mounting/attaching
+https://github.com/openebs/zfs-localpv/issues/79
 
 ### Alpha Features
 Active development is underway on the following alpha features:
